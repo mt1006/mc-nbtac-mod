@@ -55,12 +55,12 @@ public class ConfigScreen extends Screen
 		Minecraft.getInstance().setScreenAndShow(lastScreen);
 	}
 
-	@Override public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick)
+	@Override public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics)
 	{
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		list.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		doneButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		resetButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(guiGraphics);
+		list.extractRenderState(guiGraphics);
+		doneButton.extractRenderState(guiGraphics);
+		resetButton.extractRenderState(guiGraphics);
 		guiGraphics.centeredText(font, title, width / 2, 20, -1);
 	}
 }

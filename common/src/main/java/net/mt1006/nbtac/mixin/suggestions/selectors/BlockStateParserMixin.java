@@ -1,9 +1,11 @@
 package net.mt1006.nbtac.mixin.suggestions.selectors;
 
 import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.Identifier;
@@ -28,7 +30,7 @@ public class BlockStateParserMixin
 	@Shadow @Final private StringReader reader;
 	@Shadow @Nullable private BlockState state;
 	@Shadow @Nullable private CompoundTag nbt;
-	@Shadow private Function<SuggestionsBuilder, CompletableFuture<Suggestions>> suggestions;
+	@Shadow private SuggestionContext.Provider suggestions;
 
 	@Inject(method = "readNbt", at = @At(value = "HEAD"), cancellable = true)
 	protected void atReadNbt(CallbackInfo ci) throws Exception
@@ -48,7 +50,7 @@ public class BlockStateParserMixin
 		}
 	}
 
-	@Unique private CompletableFuture<Suggestions> suggestNbt(SuggestionsBuilder builder)
+	@Unique private CompletableFuture<Suggestions> suggestNbt(CommandContext<?> ctx, SuggestionsBuilder builder)
 	{
 		if (state == null) { return Suggestions.empty(); }
 		Identifier id = RegistryUtils.BLOCK.getKey(state.getBlock());

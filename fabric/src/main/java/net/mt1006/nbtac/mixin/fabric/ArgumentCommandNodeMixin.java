@@ -34,7 +34,7 @@ public class ArgumentCommandNodeMixin
 								 CallbackInfoReturnable<CompletableFuture<Suggestions>> cir)
 	{
 		if (customSuggestions != null && builder.getRemaining().contains("{") &&
-				(type instanceof ItemArgument || type instanceof BlockStateArgument || type instanceof ResourceArgument<?>))
+				(type instanceof ItemArgument || type instanceof BlockStateArgument || type instanceof ResourceArgument))
 		{
 			cir.setReturnValue(type.listSuggestions(context, builder));
 			cir.cancel();

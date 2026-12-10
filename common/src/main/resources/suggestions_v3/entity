@@ -78,6 +78,12 @@ _animal &_ageable_mob
 +InLove :int
 +LoveCause :UUID
 
+_steerable_animal &_animal
++item_based_steering :compound @Since(26.4)
+	+boosting :boolean
+	+boost_time :int
+	+boost_time_total :int
+
 _fish &_mob
 +FromBucket :boolean
 
@@ -533,6 +539,8 @@ fox &_animal
 frog &_animal
 +variant :RegistryKey(minecraft:frog_variant) @OptRecommended
 
+frostbite =_zombie
+
 furnace_minecart &_minecart
 +PushX :double
 +PushZ :double
@@ -571,6 +579,8 @@ horse &_horse
 +Variant :HorseExtendedVariant @OptRecommended
 
 husk =_zombie
+
+ice_ball =_item_projectile
 
 illusioner &_raider
 +SpellTicks :int
@@ -675,7 +685,7 @@ phantom &_mob
 +anchor_pos :BlockPos @Since(1.21.5)
 +size :int @OldName(1.21.5, Size)
 
-pig &_animal
+pig &_steerable_animal
 +sound_variant :RegistryKey(minecraft:pig_sound_variant) @OptRecommended(1) @Since(26.1)
 +variant :RegistryKey(minecraft:pig_variant) @OptRecommended(2)
 
@@ -833,7 +843,7 @@ squid =_ageable_mob
 
 stray =_mob
 
-strider =_animal
+strider =_steerable_animal
 
 # since 26.2
 sulfur_cube &_slime

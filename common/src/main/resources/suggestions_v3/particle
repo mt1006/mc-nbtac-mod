@@ -7,6 +7,12 @@ block_marker =_block
 dust_pillar =_block
 falling_dust =_block
 
+bubble_column_up
++pop_chance :float @Since(26.4)
+
+current_down
++radius :float @Since(26.4)
+
 _geyser
 +water_blocks :int
 

@@ -144,6 +144,7 @@ jigsaw
 
 jukebox
 +RecordItem :#item_stack
++playlist_position :int @Since(26.4)
 +ticks_since_song_started :long
 
 lectern

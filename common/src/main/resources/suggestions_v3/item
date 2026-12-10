@@ -144,6 +144,8 @@ death_protection :compound @AlwaysRelevant @Since(1.21.2)
 
 debug_stick_state :compound
 
+dispense_behavior :RegistryKey(minecraft:dispense_behavior) @Since(26.4)
+
 dye :DynamicEnum(DyeColor) @AlwaysRelevant @Since(26.1)
 
 dyed_color :int @Since(1.21.5)
@@ -334,6 +336,7 @@ tool :compound @AlwaysRelevant
 tooltip_display :compound @AlwaysRelevant @Since(1.21.5)
 +hide_tooltip :boolean
 +hidden_components :list<string>
++split_lines :boolean @Since(26.4)
 
 tooltip_style :string @AlwaysRelevant @Since(1.21.2)
 

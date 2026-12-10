@@ -88,10 +88,10 @@ public class ModOptionList extends ContainerObjectSelectionList<ModOptionList.Li
 			return List.of(widget);
 		}
 
-		@Override public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovered, float i)
+		@Override public void extractContent(GuiGraphicsExtractor guiGraphics, boolean isHovered)
 		{
 			widget.setY(getContentY());
-			widget.extractRenderState(guiGraphics, mouseX, mouseY, i);
+			widget.extractRenderState(guiGraphics);
 		}
 	}
 
@@ -139,7 +139,7 @@ public class ModOptionList extends ContainerObjectSelectionList<ModOptionList.Li
 			updateText();
 		}
 
-		@Override protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f)
+		@Override protected void extractContents(GuiGraphicsExtractor guiGraphics)
 		{
 			extractDefaultSprite(guiGraphics);
 			extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
@@ -189,7 +189,7 @@ public class ModOptionList extends ContainerObjectSelectionList<ModOptionList.Li
 			updateText();
 		}
 
-		@Override protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f)
+		@Override protected void extractContents(GuiGraphicsExtractor guiGraphics)
 		{
 			extractDefaultSprite(guiGraphics);
 			extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
@@ -252,7 +252,7 @@ public class ModOptionList extends ContainerObjectSelectionList<ModOptionList.Li
 		{
 			float diff = max - min;
 			int valPos = field.val / multiplier;
-			value = (valPos < max) ? Mth.clamp(((float)valPos - (float)min) / diff, 0.0f, 1.0f) : 1.0;
+			value = (valPos < max) ? Math.clamp(((float)valPos - (float)min) / diff, 0.0f, 1.0f) : 1.0;
 		}
 
 		@Override protected void applyValue()
